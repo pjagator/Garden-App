@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florida Native Garden Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🌴 Florida Native Garden Tracker</h1>
+            <p>Identify and track native Florida plants in your garden</p>
+            <p class="zone">Tampa Bay Area • USDA Zone 9b</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('camera')">📷 Camera</button>
+            <button class="tab-button" onclick="showTab('inventory')">📋 Inventory</button>
+            <button class="tab-button" onclick="showTab('seasonal')">📊 Seasonal</button>
+            <button class="tab-button" onclick="showTab('export')">💾 Export</button>
+        </nav>
+
+        <!-- Camera Tab -->
+        <div id="camera" class="tab-content active">
+            <div class="card">
+                <h2>Take or Upload Photo</h2>
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                
+                <div class="controls">
+                    <button id="startCamera" class="btn primary">Start Camera</button>
+                    <button id="capturePhoto" class="btn primary" style="display: none;">Capture Photo</button>
+                    <input type="file" id="fileInput" accept="image/*" class="file-input">
+                    <label for="fileInput" class="btn secondary">Upload Photo</label>
+                </div>
+
+                <div id="photoPreview" class="photo-preview" style="display: none;">
+                    <img id="previewImg" alt="Captured photo">
+                    <button id="identifyBtn" class="btn success">Identify Plant</button>
+                </div>
+
+                <div id="identificationResult" class="identification-result" style="display: none;">
+                    <h3>Identification Result</h3>
+                    <div id="resultContent"></div>
+                    <button id="addToInventory" class="btn primary">Add to Inventory</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="inventory" class="tab-content">
+            <div class="card">
+                <h2>My Native Plant Inventory</h2>
+                <div class="inventory-stats">
+                    <span>Total Plants: <span id="totalCount">0</span></span>
+                    <span>Native Species: <span id="nativeCount">0</span></span>
+                </div>
+                <div id="inventoryList" class="inventory-list">
+                    <!-- Inventory items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Tab -->
+        <div id="seasonal" class="tab-content">
+            <div class="card">
+                <h2>Florida Native Plant Seasons</h2>
+                <canvas id="seasonalChart"></canvas>
+                <div class="seasonal-info">
+                    <h3>Current Month Recommendations</h3>
+                    <div id="monthlyTips"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Tab -->
+        <div id="export" class="tab-content">
+            <div class="card">
+                <h2>Export Your Data</h2>
+                <p>Download your plant inventory as a CSV file for backup or analysis.</p>
+                <button id="exportCSV" class="btn primary">Download CSV</button>
+                <button id="clearData" class="btn danger">Clear All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
